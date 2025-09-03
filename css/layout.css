@@ -1,0 +1,482 @@
+/* --- Header Layout --- */
+.main-header {
+    background-color: var(--color-cream);
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* New Top Meta Bar (Replaces old .top-bar) */
+.top-meta-bar {
+    background-color: var(--color-purple-dark); /* Dark purple from reference, softened */
+    color: white;
+    padding: var(--spacing-sm) 0;
+    font-size: 0.9em;
+}
+.top-meta-bar .container {
+    display: flex;
+    justify-content: flex-end; /* Align right */
+    align-items: center;
+    gap: var(--spacing-lg); /* Space between links and search */
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+.top-meta-bar .meta-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+.top-meta-bar .meta-links a {
+    color: white;
+    display: inline-flex;
+    align-items: center;
+}
+.top-meta-bar .meta-links a:hover {
+    color: var(--color-primary-pink);
+}
+.top-meta-bar .meta-links i {
+    margin-right: var(--spacing-xs);
+}
+.top-meta-bar .meta-actions button {
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: white;
+    transition: color 0.3s ease;
+}
+.top-meta-bar .meta-actions button:hover {
+    color: var(--color-primary-pink);
+}
+
+
+.main-nav {
+    padding: var(--spacing-md) 0;
+}
+.main-nav .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo a {
+    font-family: var(--font-script);
+    font-size: 2.2em; /* Prominent logo */
+    color: var(--color-accent-rose);
+    font-weight: bold;
+}
+
+.nav-links {
+    display: none; /* Hidden by default for mobile */
+    flex-grow: 1;
+    justify-content: center;
+    gap: var(--spacing-lg);
+}
+.nav-links.active { /* Toggled by JS for mobile menu */
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%; /* Position below the header */
+    left: 0;
+    width: 100%;
+    background-color: var(--color-cream);
+    box-shadow: var(--shadow-md);
+    padding: var(--spacing-md) 0;
+    border-top: 1px solid var(--color-border);
+}
+.nav-links li {
+    text-align: center;
+}
+.nav-links a {
+    padding: var(--spacing-sm) var(--spacing-md);
+    font-weight: 500;
+    color: var(--color-text-dark);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+.nav-links a:hover {
+    color: var(--color-accent-rose);
+    background-color: var(--color-primary-pink);
+    border-radius: var(--border-radius-sm);
+}
+
+.nav-actions-mobile { /* For hamburger icon on mobile */
+    display: block; /* Visible on mobile */
+}
+.nav-actions-mobile button {
+    background: none;
+    border: none;
+    font-size: 1.2em;
+    cursor: pointer;
+    color: var(--color-text-dark);
+    transition: color 0.3s ease;
+}
+.nav-actions-mobile button:hover {
+    color: var(--color-accent-rose);
+}
+
+
+/* Search Overlay */
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(5px);
+    z-index: 1001;
+    display: none; /* Hidden by default */
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.search-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+.search-overlay .container {
+    display: flex;
+    width: 80%; /* Adjusted width */
+    max-width: 600px;
+    border-bottom: 2px solid var(--color-accent-rose);
+    padding-bottom: var(--spacing-sm);
+    position: relative;
+}
+.search-overlay input {
+    flex-grow: 1;
+    border: none;
+    outline: none;
+    font-size: 1.5em;
+    padding: var(--spacing-sm) 0;
+    background: transparent;
+}
+.search-overlay button {
+    background: none;
+    border: none;
+    font-size: 1.5em;
+    cursor: pointer;
+    color: var(--color-text-dark);
+    transition: color 0.3s ease;
+}
+.search-overlay button:hover {
+    color: var(--color-accent-rose);
+}
+.search-overlay .close-search {
+    position: absolute;
+    top: -20px; /* Position above input */
+    right: 0;
+    font-size: 2em;
+    background: none;
+    border: none;
+    color: var(--color-text-dark);
+    cursor: pointer;
+}
+.search-overlay .close-search:hover {
+    color: var(--color-accent-rose);
+}
+
+
+/* --- Dropdown Menus --- */
+.has-dropdown {
+    position: relative;
+}
+.dropdown-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: var(--shadow-md);
+    z-index: 1;
+    border-radius: var(--border-radius-sm);
+    border: 1px solid var(--color-border);
+    padding: var(--spacing-sm) 0;
+    left: 50%; /* Center the dropdown */
+    transform: translateX(-50%);
+    top: calc(100% + 10px); /* Position below parent link */
+}
+.dropdown-menu li {
+    padding: 0;
+}
+.dropdown-menu a {
+    color: var(--color-text-dark);
+    padding: var(--spacing-xs) var(--spacing-md);
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    white-space: nowrap; /* Prevent wrapping */
+}
+.dropdown-menu a:hover {
+    background-color: var(--color-primary-pink);
+    color: var(--color-accent-rose);
+}
+/* Desktop-specific hover for dropdowns */
+@media (min-width: 768px) {
+    .has-dropdown:hover .dropdown-menu {
+        display: block;
+    }
+}
+
+
+/* --- Main Content Sections --- */
+section {
+    padding: var(--spacing-xl) 0;
+    position: relative;
+}
+
+.product-grid-section {
+    background-color: var(--color-cream);
+}
+.product-grid {
+    display: grid;
+    gap: var(--spacing-lg);
+    grid-template-columns: 1fr; /* Single column for mobile */
+}
+
+.features-section {
+    background-color: var(--color-secondary-pink); /* Light pink background */
+    padding: var(--spacing-xl) 0;
+}
+.features-grid {
+    display: grid;
+    gap: var(--spacing-lg);
+    grid-template-columns: 1fr; /* Single column for mobile */
+    text-align: center;
+}
+
+.cta-banner {
+    background-color: var(--color-accent-rose); /* Rose background */
+    color: white;
+    padding: var(--spacing-xl) 0;
+}
+.cta-banner .container {
+    display: flex;
+    flex-direction: column; /* Stacked for mobile */
+    align-items: center;
+    text-align: center;
+    gap: var(--spacing-lg);
+}
+.cta-banner .cta-image img {
+    max-height: 250px; /* Constrain image size */
+    object-fit: contain;
+}
+.cta-banner h3 {
+    color: white; /* Ensure heading is white on rose background */
+}
+
+.instagram-feed-section {
+    background-color: var(--color-cream);
+}
+.instagram-grid {
+    display: grid;
+    gap: var(--spacing-md);
+    grid-template-columns: repeat(2, 1fr); /* 2 columns for mobile */
+    margin-bottom: var(--spacing-lg);
+}
+.instagram-grid img {
+    width: 100%;
+    height: 150px; /* Fixed height for consistent look */
+    object-fit: cover;
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s ease;
+}
+.instagram-grid img:hover {
+    transform: scale(1.03);
+}
+
+.newsletter-section {
+    background-color: var(--color-primary-pink);
+    padding: var(--spacing-xl) 0;
+    text-align: center;
+}
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    max-width: 500px;
+    margin: var(--spacing-lg) auto 0;
+}
+.newsletter-form input {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-sm);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+.newsletter-form input:focus {
+    border-color: var(--color-accent-rose);
+}
+
+
+/* --- Footer Layout --- */
+.main-footer {
+    background-color: var(--color-purple-dark);
+    color: white;
+    padding: var(--spacing-xl) 0 var(--spacing-md) 0;
+    font-size: 0.9em;
+}
+.footer-grid {
+    display: grid;
+    gap: var(--spacing-xl);
+    grid-template-columns: 1fr; /* Single column for mobile */
+    margin-bottom: var(--spacing-xl);
+    text-align: center;
+}
+.footer-col h3 {
+    color: var(--color-primary-pink); /* Light pink headings */
+    margin-bottom: var(--spacing-md);
+    font-family: var(--font-sans); /* Use sans-serif for footer headings */
+    font-size: 1.2em;
+}
+.footer-col ul {
+    margin-top: var(--spacing-sm);
+}
+.footer-col a {
+    color: white;
+    padding: var(--spacing-xs) 0;
+    display: block; /* Make links block level */
+}
+.footer-col a:hover {
+    color: var(--color-primary-pink);
+}
+.social-links {
+    margin-top: var(--spacing-md);
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+.social-links a {
+    color: white;
+    font-size: 1.5em;
+    display: inline-block;
+}
+.social-links a:hover {
+    color: var(--color-primary-pink);
+    transform: translateY(-2px);
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: var(--spacing-md);
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* --- Media Queries (Desktop/Larger Screens) --- */
+@media (min-width: 768px) {
+    .top-meta-bar .container { /* Corrected from .top-bar */
+        flex-wrap: nowrap;
+    }
+    .main-nav .nav-links {
+        display: flex; /* Show desktop nav links */
+        flex-direction: row;
+        position: static; /* Remove absolute positioning */
+        box-shadow: none;
+        border-top: none;
+        padding: 0;
+    }
+    .nav-links.active { /* Override for desktop */
+        flex-direction: row;
+        position: static;
+        box-shadow: none;
+        border-top: none;
+        padding: 0;
+    }
+    .nav-actions-mobile { /* Hide hamburger on desktop */
+        display: none;
+    }
+
+    /* Override dropdown for mobile */
+    .main-nav .nav-links .dropdown-menu { /* Ensure this specific rule is within the media query */
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        margin-top: 0;
+        transform: none;
+        background-color: var(--color-primary-pink); /* Lighter background for dropdown in mobile */
+    }
+    .main-nav .has-dropdown .dropdown-menu.active { /* Ensure this specific rule is within the media query */
+        display: block; /* Control with JS click */
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* At least 2 per row */
+    }
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+    }
+    .instagram-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns for tablets */
+    }
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr); /* 3 columns for tablets */
+        text-align: left;
+    }
+    .footer-col h3 {
+        font-size: 1.5em;
+    }
+    .social-links {
+        justify-content: flex-start;
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-section .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-xl);
+        text-align: left;
+    }
+    .hero-section .hero-content {
+        flex: 1;
+        max-width: 50%; /* Control text width */
+    }
+    .hero-section .hero-image {
+        flex: 1;
+        text-align: right;
+    }
+    .hero-section h1 {
+        font-size: 4rem; /* Specific large size for desktop */
+    }
+    .hero-section .pre-headline {
+        font-size: 1.2rem;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Up to 3 or 4 per row */
+    }
+    .features-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 columns for desktop */
+    }
+    .cta-banner .container {
+        flex-direction: row; /* Row for desktop */
+        justify-content: center;
+        text-align: left;
+    }
+    .cta-banner .cta-content {
+        flex: 1;
+        max-width: 50%;
+    }
+    .cta-banner .cta-image {
+        flex: 1;
+        text-align: right;
+    }
+    .instagram-grid {
+        grid-template-columns: repeat(6, 1fr); /* 6 columns for desktop */
+    }
+    .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr; /* Custom grid for desktop */
+    }
+    .newsletter-form {
+        flex-direction: row;
+        justify-content: center;
+    }
+    .newsletter-form input {
+        width: auto;
+        flex-grow: 1;
+    }
+}

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coquette Crafts - Handcrafted Delights</title>
+    <!-- Favicon (optional, but good practice) -->
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <!-- Google Fonts for script and sans-serif fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+        <!-- Font Awesome for Icons - UPDATED LINK -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- OR your kit -->
+    <!-- <script src="https://kit.fontawesome.com/your-font-awesome-kit-id.js" crossorigin="anonymous"></script> -->
+
+    <!-- Our Custom CSS Files -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+    <!-- 1. Top Bar & Main Header -->
+    <header class="main-header">
+        <!-- Top Bar with Login, Wishlist, Cart, Search -->
+        <div class="top-meta-bar">
+            <div class="container">
+                <div class="meta-links">
+                    <a href="auth.html"><i class="fas fa-user"></i> Login</a>
+                    <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist <span class="wishlist-count">(0)</span></a>
+                    <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">(0)</span></a>
+                </div>
+                <div class="meta-actions">
+                    <button class="search-toggle" aria-label="Toggle Search"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation Bar -->
+        <nav class="main-nav">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">Coquette Crafts</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-dropdown">
+                        <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="shop.html?category=candles">Candles</a></li>
+                            <li><a href="shop.html?category=keychains">Keychains</a></li>
+                            <li><a href="shop.html?category=accessories">Accessories</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="policies.html">Policies</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions-mobile"> <!-- Mobile hamburger toggle -->
+                    <button class="menu-toggle" aria-label="Toggle Mobile Menu"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </nav>
+        <div class="search-overlay">
+            <div class="container">
+                <input type="text" placeholder="Search for products..." aria-label="Search Input">
+                <button aria-label="Perform Search"><i class="fas fa-search"></i></button>
+                <button class="close-search" aria-label="Close Search">&times;</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <p class="pre-headline">Handcrafted with Love</p>
+                <h1>Designer Scented Candles <br>& Accessories</h1>
+                <p class="sub-headline">Discover your unique, whimsical charm for your home and personal style.</p>
+                <div class="hero-actions">
+                    <a href="shop.html?category=candles" class="btn btn-primary">Shop Candles</a>
+                    <a href="shop.html?category=keychains" class="btn btn-secondary">Explore Keychains</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <!-- Placeholder image for the main hero product -->
+                <img src="images/main.png" alt="Featured Coquette Crafts Candle">
+            </div>
+        </div>
+        <!-- This is the '50% off' circle inspiration, re-themed -->
+        <div class="floating-banner new-collection">New Collection ✨</div>
+    </section>
+
+    <main>
+        <!-- 3. Featured Products Section -->
+        <section class="product-grid-section featured-products">
+            <div class="container">
+                <h2 class="section-title">Our Signature Scents</h2>
+                <div class="product-grid" id="featured-products-grid">
+                    <!-- Placeholder Product Card 1 -->
+                    <div class="product-card">
+                        <a href="product.html?id=candle1" class="product-link">
+                            <img src="images/candle-rose-petal.jpg" alt="Rose Petal Candle">
+                            <div class="product-info">
+                                <h3>Rose Petal Candle</h3>
+                                <p class="product-price">₹499</p>
+                            </div>
+                        </a>
+                        <div class="product-actions">
+                            <button class="btn btn-icon add-to-cart" data-product-id="candle1" aria-label="Add Rose Petal Candle to Cart"><i class="fas fa-shopping-bag"></i></button>
+                            <button class="btn btn-icon wishlist" data-product-id="candle1" aria-label="Add Rose Petal Candle to Wishlist"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <!-- Placeholder Product Card 2 -->
+                    <div class="product-card">
+                        <a href="product.html?id=candle2" class="product-link">
+                            <img src="images/candle-lavender.jpg" alt="Lavender Dreams Candle">
+                            <div class="product-info">
+                                <h3>Lavender Dreams Candle</h3>
+                                <p class="product-price">₹479</p>
+                            </div>
+                        </a>
+                        <div class="product-actions">
+                            <button class="btn btn-icon add-to-cart" data-product-id="candle2" aria-label="Add Lavender Dreams Candle to Cart"><i class="fas fa-shopping-bag"></i></button>
+                            <button class="btn btn-icon wishlist" data-product-id="candle2" aria-label="Add Lavender Dreams Candle to Wishlist"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <!-- Placeholder Product Card 3 -->
+                    <div class="product-card">
+                        <a href="product.html?id=candle3" class="product-link">
+                            <img src="images/candle-vanilla.jpg" alt="Vanilla Bean Candle">
+                            <div class="product-info">
+                                <h3>Vanilla Bean Candle</h3>
+                                <p class="product-price">₹459</p>
+                            </div>
+                        </a>
+                        <div class="product-actions">
+                            <button class="btn btn-icon add-to-cart" data-product-id="candle3" aria-label="Add Vanilla Bean Candle to Cart"><i class="fas fa-shopping-bag"></i></button>
+                            <button class="btn btn-icon wishlist" data-product-id="candle3" aria-label="Add Vanilla Bean Candle to Wishlist"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Latest Products Section -->
+        <section class="product-grid-section latest-products">
+            <div class="container">
+                <h2 class="section-title">Charming Keychains & Accessories</h2>
+                <div class="product-grid" id="latest-products-grid">
+                    <!-- Placeholder Product Card 1 -->
+                    <div class="product-card">
+                        <a href="product.html?id=keychain1" class="product-link">
+                            <img src="images/keychain-bow.jpg" alt="Delicate Bow Keychain">
+                            <div class="product-info">
+                                <h3>Delicate Bow Keychain</h3>
+                                <p class="product-price">₹249</p>
+                            </div>
+                        </a>
+                        <div class="product-actions">
+                            <button class="btn btn-icon add-to-cart" data-product-id="keychain1" aria-label="Add Delicate Bow Keychain to Cart"><i class="fas fa-shopping-bag"></i></button>
+                            <button class="btn btn-icon wishlist" data-product-id="keychain1" aria-label="Add Delicate Bow Keychain to Wishlist"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <!-- Placeholder Product Card 2 -->
+                    <div class="product-card">
+                        <a href="product.html?id=keychain2" class="product-link">
+                            <img src="images/keychain-flower.jpg" alt="Flower Charm Keychain">
+                            <div class="product-info">
+                                <h3>Flower Charm Keychain</h3>
+                                <p class="product-price">₹279</p>
+                            </div>
+                        </a>
+                        <div class="product-actions">
+                            <button class="btn btn-icon add-to-cart" data-product-id="keychain2" aria-label="Add Flower Charm Keychain to Cart"><i class="fas fa-shopping-bag"></i></button>
+                            <button class="btn btn-icon wishlist" data-product-id="keychain2" aria-label="Add Flower Charm Keychain to Wishlist"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                    <!-- Placeholder Product Card 3 -->
+                    <div class="product-card">
+                        <a href="product.html?id=accessory1" class="product-link">
+                            <img src="images/hair-clip-pearl.jpg" alt="Pearl Hair Clip">
+                            <div class="product-info">
+                                <h3>Elegant Pearl Hair Clip</h3>
+                                <p class="product-price">₹189</p>
+                            </div>
+                        </a>
+                        <div class="product-actions">
+                            <button class="btn btn-icon add-to-cart" data-product-id="accessory1" aria-label="Add Elegant Pearl Hair Clip to Cart"><i class="fas fa-shopping-bag"></i></button>
+                            <button class="btn btn-icon wishlist" data-product-id="accessory1" aria-label="Add Elegant Pearl Hair Clip to Wishlist"><i class="fas fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Why Choose Us / Service Section -->
+        <section class="features-section">
+            <div class="container">
+                <h2 class="section-title">Why Choose Coquette Crafts?</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <i class="fas fa-hand-holding-heart"></i>
+                        <h3>Handmade with Love</h3>
+                        <p>Each item crafted with care and passion.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-gem"></i>
+                        <h3>Premium Quality</h3>
+                        <p>Finest ingredients and durable materials.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-gift"></i>
+                        <h3>Thoughtful Gifting</h3>
+                        <p>Perfect for unique and heartfelt presents.</p>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-globe-asia"></i>
+                        <h3>Proudly India Based</h3>
+                        <p>Supporting local craftsmanship and dreams.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Call to Action / Event Banner -->
+        <section class="cta-banner">
+            <div class="container">
+                <div class="cta-content">
+                    <h3>Franciscans, We're Coming!</h3>
+                    <p>Coquette Candles is setting up a Valentine's themed stall.</p>
+                    <p><strong>Where?</strong> St. Francis College for Women.<br><strong>When?</strong> 13th of February.</p>
+                    <a href="events.html" class="btn btn-primary">See Our Events</a>
+                </div>
+                <div class="cta-image">
+                    <img src="images/event-promo.png" alt="Event Promotion Graphic">
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Instagram Feed -->
+        <section class="instagram-feed-section">
+            <div class="container">
+                <h2 class="section-title">#CoquetteCrafts on Instagram</h2>
+                <div class="instagram-grid">
+                    <!-- Placeholder for Instagram posts -->
+                    <img src="images/insta-post1.jpg" alt="Coquette Crafts Instagram Post 1">
+                    <img src="images/insta-post2.jpg" alt="Coquette Crafts Instagram Post 2">
+                    <img src="images/insta-post3.jpg" alt="Coquette Crafts Instagram Post 3">
+                    <img src="images/insta-post4.jpg" alt="Coquette Crafts Instagram Post 4">
+                    <img src="images/insta-post5.jpg" alt="Coquette Crafts Instagram Post 5">
+                    <img src="images/insta-post6.jpg" alt="Coquette Crafts Instagram Post 6">
+                </div>
+                <a href="https://instagram.com/coquettecrafts.in" target="_blank" class="btn btn-secondary">Follow Us on Instagram</a>
+            </div>
+        </section>
+
+        <!-- 8. Newsletter Signup -->
+        <section class="newsletter-section">
+            <div class="container">
+                <h2>Stay in the Loop!</h2>
+                <p>Get exclusive updates, new product launches, and special offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required aria-label="Email for Newsletter">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 9. Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col about-brand">
+                    <h3>Coquette Crafts</h3>
+                    <p>Handmade with love, bringing whimsical charm to your everyday.</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/coquettecrafts.in" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="policies.html">Policies</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col support">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="shipping.html">Shipping Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Coquette Crafts. All rights reserved.</p>
+                <p>Designed with Love</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Our Custom JavaScript Files -->
+    <script src="js/main.js"></script>
+    <script src="js/home.js"></script>
+</body>
+</html>

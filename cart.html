@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coquette Crafts - Your Cart & Checkout</title>
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/cart.css"> <!-- Now cart.css will handle both cart and checkout -->
+</head>
+<body>
+
+    <!-- Re-use the Header -->
+    <header class="main-header">
+        <div class="top-meta-bar">
+            <div class="container">
+                <div class="meta-links">
+                    <a href="auth.html"><i class="fas fa-user"></i> Login</a>
+                    <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist <span class="wishlist-count">(0)</span></a>
+                    <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">(0)</span></a>
+                </div>
+                <div class="meta-actions">
+                    <button class="search-toggle" aria-label="Toggle Search"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">Coquette Crafts</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-dropdown">
+                        <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="shop.html?category=candles">Candles</a></li>
+                            <li><a href="shop.html?category=keychains">Keychains</a></li>
+                            <li><a href="shop.html?category=accessories">Accessories</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="policies.html">Policies</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions-mobile">
+                    <button class="menu-toggle" aria-label="Toggle Mobile Menu"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </nav>
+        <div class="search-overlay">
+            <div class="container">
+                <input type="text" placeholder="Search for products..." aria-label="Search Input">
+                <button aria-label="Perform Search"><i class="fas fa-search"></i></button>
+                <button class="close-search" aria-label="Close Search">&times;</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Breadcrumb Section -->
+        <section class="breadcrumb-section">
+            <div class="container">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Your Cart</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Main Cart & Checkout Section -->
+        <section class="cart-checkout-section">
+            <div class="container">
+                <div id="cart-empty-message" class="cart-empty">
+                    <p><i class="fas fa-shopping-cart"></i> Your cart is currently empty.</p>
+                    <a href="shop.html" class="btn btn-primary">Start Shopping</a>
+                </div>
+
+                <div id="cart-content-wrapper" class="cart-content-wrapper">
+                    <!-- This div now directly uses checkout-grid -->
+                    <div class="checkout-grid">
+                        <!-- Left Column: Cart Review OR Checkout Forms -->
+                        <div class="cart-left-column">
+                            <!-- Cart Review Section (Visible by default) -->
+                            <div id="cart-review-view" class="cart-view active">
+                                <h2 class="section-title-small">Your Items</h2>
+                                <table class="cart-items-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th>Price</th>
+                                            <th>Quantity</th>
+                                            <th>Total</th>
+                                            <th>Remove</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cart-items-table-body">
+                                        <!-- Cart items will be dynamically loaded here by JS -->
+                                    </tbody>
+                                </table>
+                                <!-- Buttons moved outside of this view -->
+                            </div>
+
+                            <!-- Checkout Forms (Hidden initially, shown after "Proceed to Checkout") -->
+                            <div id="checkout-forms-view" class="cart-view">
+                                <h2 class="section-title-small">Contact Information</h2>
+                                <form id="contact-form" class="checkout-form">
+                                    <div class="form-group">
+                                        <label for="contact-email">Email Address</label>
+                                        <input type="email" id="contact-email" placeholder="email@example.com" required aria-label="Email Address">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="contact-phone">Phone Number</label>
+                                        <input type="tel" id="contact-phone" placeholder="Enter your phone number" aria-label="Phone Number">
+                                    </div>
+                                    <div class="form-group checkbox-group">
+                                        <input type="checkbox" id="email-updates" aria-label="Email me with news and offers">
+                                        <label for="email-updates">Email me with news and offers</label>
+                                    </div>
+                                </form>
+
+                                <h2 class="section-title-small">Shipping Address</h2>
+                                <form id="shipping-form" class="checkout-form">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="first-name">First Name</label>
+                                            <input type="text" id="first-name" required aria-label="First Name">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="last-name">Last Name</label>
+                                            <input type="text" id="last-name" required aria-label="Last Name">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="address">Address</label>
+                                        <input type="text" id="address" placeholder="Street address, P.O. Box, Company name, etc." required aria-label="Street Address">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="apartment">Apartment, suite, etc. (optional)</label>
+                                        <input type="text" id="apartment" aria-label="Apartment, suite, etc. (optional)">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="city">City</label>
+                                            <input type="text" id="city" required aria-label="City">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="state">State / Province</label>
+                                            <input type="text" id="state" required aria-label="State / Province">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="zip-code">Zip / Postal Code</label>
+                                            <input type="text" id="zip-code" required aria-label="Zip / Postal Code">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="country">Country</label>
+                                        <select id="country" required aria-label="Country">
+                                            <option value="">Select a country</option>
+                                            <option value="India">India</option>
+                                            <option value="US">United States</option>
+                                            <option value="CA">Canada</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group checkbox-group">
+                                        <input type="checkbox" id="save-info" aria-label="Save this information for next time">
+                                        <label for="save-info">Save this information for next time</label>
+                                    </div>
+                                    <div class="checkout-nav-buttons">
+                                        <button type="button" id="back-to-cart-btn" class="btn btn-secondary">Back to Cart</button>
+                                        <button type="submit" class="btn btn-primary complete-order-btn">Complete Order</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Order Summary (Always visible) -->
+                        <div class="order-summary-card">
+                            <h2 class="section-title-small">Your Order Summary</h2>
+                            <div id="order-summary-items-list" class="order-items-list">
+                                <!-- Summary items will be dynamically loaded here by JS -->
+                            </div>
+
+                            <div class="order-summary-totals">
+                                <div class="summary-row">
+                                    <span>Subtotal</span>
+                                    <span id="subtotal-amount">₹0</span>
+                                </div>
+                                <div class="summary-row">
+                                    <span>Shipping (Standard)</span>
+                                    <span id="shipping-amount">₹0</span>
+                                </div>
+                                <div class="summary-row total-row">
+                                    <span>Total</span>
+                                    <span id="total-amount">₹0</span>
+                                </div>
+                                <p class="tax-info">Including ₹0 in taxes (estimated)</p>
+                            </div>
+
+                            <!-- Moved buttons here for mobile stacking -->
+                            <div class="cart-actions-bottom" id="cart-actions-bottom">
+                                <a href="shop.html" class="btn btn-secondary">Continue Shopping</a>
+                                <button id="proceed-to-checkout-btn-bottom" class="btn btn-primary">Proceed to Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Re-use the Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col about-brand">
+                    <h3>Coquette Crafts</h3>
+                    <p>Handmade with love, bringing whimsical charm to your everyday.</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/coquettecrafts.in" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="policies.html">Policies</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col support">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="shipping.html">Shipping Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Coquette Crafts. All rights reserved.</p>
+                <p>Designed with Love</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script> <!-- New JS for cart & checkout page -->
+</body>
+</html>

@@ -1,0 +1,169 @@
+/* --- CSS Variables (Palette, Fonts, Spacing) --- */
+:root {
+    /* Colors */
+    --color-primary-pink: #fef0f7; /* Very light, soft pink */
+    --color-secondary-pink: #f8e7f0; /* Slightly deeper blush */
+    --color-accent-rose: #d6899b;   /* Muted rose for accents/CTA */
+    --color-cream: #fdfdfd;         /* Off-white background */
+    --color-text-dark: #333;        /* Dark grey for main text */
+    --color-text-light: #666;       /* Lighter grey for secondary text */
+    --color-border: #eee;           /* Light grey for borders */
+    --color-purple-dark: #6a0dad;   /* For top bar/nav (inspired by reference, but softened) */
+    --color-purple-light: #9c27b0;  /* Lighter purple for contrasts */
+    --header-height: 150px; /* Approximate desktop header height */
+    --footer-height: 250px; /* Approximate desktop footer height */
+    --header-height-mobile: 100px; /* Approximate mobile header height */
+    --footer-height-mobile: 200px; /* Approximate mobile footer height */
+
+
+    /* Fonts */
+    --font-script: 'Dancing Script', cursive; /* Elegant script for headings, logo */
+    --font-sans: 'Poppins', sans-serif;     /* Clean sans-serif for body, UI */
+
+    /* Spacing */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 32px;
+    --spacing-xl: 64px;
+
+    /* Border Radius */
+    --border-radius-sm: 4px;
+    --border-radius-md: 8px;
+    --border-radius-lg: 12px;
+    --border-radius-full: 50%;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* --- Box Sizing Reset --- */
+html {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+*, *:before, *:after {
+    box-sizing: inherit;
+}
+
+/* --- Body & Base Typography --- */
+body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-text-dark);
+    line-height: 1.6;
+    background-color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-script);
+    color: var(--color-accent-rose); /* Soft rose for main headings */
+    margin-top: 0;
+    margin-bottom: var(--spacing-md);
+    line-height: 1.2;
+}
+
+h1 { font-size: clamp(2.5rem, 6vw, 4rem); } /* Fluid typography for H1 */
+h2 { font-size: clamp(2rem, 5vw, 3.5rem); }
+h3 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+h4 { font-size: clamp(1.2rem, 3vw, 1.8rem); }
+
+p {
+    margin-bottom: var(--spacing-md);
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-text-dark);
+    transition: color 0.3s ease;
+}
+a:hover {
+    color: var(--color-accent-rose);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block; /* Removes extra space below images */
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* --- Utility Classes --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: calc(var(--spacing-md) * 0.75) calc(var(--spacing-md) * 1.5);
+    border-radius: var(--border-radius-sm);
+    font-weight: 500;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background-color: var(--color-accent-rose);
+    color: white;
+    border-color: var(--color-accent-rose);
+}
+.btn-primary:hover {
+    background-color: darken(var(--color-accent-rose), 10%); /* Placeholder for darker effect */
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--color-accent-rose);
+    border-color: var(--color-accent-rose);
+}
+.btn-secondary:hover {
+    background-color: var(--color-primary-pink);
+    color: var(--color-accent-rose);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-icon { /* For add-to-cart, wishlist buttons */
+    background: var(--color-secondary-pink);
+    color: var(--color-accent-rose);
+    border-radius: var(--border-radius-full);
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1em;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s ease;
+}
+.btn-icon:hover {
+    background-color: var(--color-accent-rose);
+    color: white;
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+/* --- Section Titles --- */
+.section-title {
+    font-size: 2.8em; /* Adjusted for better visual hierarchy */
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    padding-top: var(--spacing-lg); /* Space above title */
+}

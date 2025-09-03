@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coquette Crafts - Admin Dashboard</title>
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admin.css"> <!-- Admin specific CSS -->
+</head>
+<body>
+
+    <div class="admin-wrapper">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-logo">
+                <a href="admin-dashboard.html">Coquette Admin</a>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#dashboard" class="sidebar-link active" data-view="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#orders" class="sidebar-link" data-view="orders"><i class="fas fa-receipt"></i> Orders</a></li>
+                    <li><a href="#products" class="sidebar-link" data-view="products"><i class="fas fa-box-open"></i> Products</a></li>
+                    <li><a href="#customers" class="sidebar-link" data-view="customers"><i class="fas fa-users"></i> Customers</a></li>
+                    <li><a href="#settings" class="sidebar-link" data-view="settings"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" class="logout-link"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                <a href="index.html" target="_blank" class="view-store-link"><i class="fas fa-store"></i> View Store</a>
+            </div>
+        </aside>
+
+        <!-- Admin Main Content -->
+        <div class="admin-main-content">
+            <header class="admin-topbar">
+                <button class="sidebar-toggle" aria-label="Toggle Sidebar"><i class="fas fa-bars"></i></button>
+                <h1 id="current-page-title">Dashboard</h1>
+                <div class="admin-profile">
+                    <span>Nida (Admin)</span>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <main class="admin-views-container">
+                <!-- Dashboard View -->
+                <section id="dashboard" class="admin-view active">
+                    <div class="container">
+                        <h2>Welcome, Nida!</h2>
+                        <p class="section-description">Quick overview of your Coquette Crafts store.</p>
+
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <h3>Total Orders</h3>
+                                <p class="stat-value" id="total-orders-stat">28</p>
+                                <i class="fas fa-receipt"></i>
+                            </div>
+                            <div class="stat-card">
+                                <h3>New Orders</h3>
+                                <p class="stat-value" id="new-orders-stat">5</p>
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Total Products</h3>
+                                <p class="stat-value" id="total-products-stat">12</p>
+                                <i class="fas fa-box-open"></i>
+                            </div>
+                            <div class="stat-card">
+                                <h3>Total Customers</h3>
+                                <p class="stat-value" id="total-customers-stat">253</p>
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+
+                        <div class="recent-activity-card">
+                            <h3>Recent Orders</h3>
+                            <table class="recent-orders-table">
+                                <thead>
+                                    <tr>
+                                        <th>Order ID</th>
+                                        <th>Customer</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                        <th>Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboard-recent-orders-body">
+                                    <!-- Dynamic rows will be inserted here by JS -->
+                                </tbody>
+                            </table>
+                            <a href="#orders" class="btn btn-secondary view-all-link" data-view="orders">View All Orders</a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Orders View -->
+                <section id="orders" class="admin-view">
+                    <div class="container">
+                        <h2>Order Management</h2>
+                        <p class="section-description">Manage and track all customer orders.</p>
+                        <div class="orders-filter">
+                            <select id="order-status-filter">
+                                <option value="all">All Statuses</option>
+                                <option value="new">New</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="packed">Packed</option>
+                                <option value="dispatched">Dispatched</option>
+                                <option value="delivered">Delivered</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                            <input type="text" id="order-search-input" placeholder="Search by Order ID or Customer Name">
+                            <button class="btn btn-primary" id="apply-order-filter-btn">Apply Filter</button>
+                        </div>
+                        <table class="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-table-body">
+                                <!-- Dynamic rows will be inserted here by JS -->
+                            </tbody>
+                        </table>
+                        <div class="pagination" id="orders-pagination">
+                            <!-- Pagination buttons will be inserted by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Products View -->
+                <section id="products" class="admin-view">
+                    <div class="container">
+                        <h2>Product Management</h2>
+                        <p class="section-description">Add, edit, and remove products from your store.</p>
+                        <button class="btn btn-primary add-product-btn"><i class="fas fa-plus"></i> Add New Product</button>
+                        <table class="products-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Image</th>
+                                    <th>Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table-body">
+                                <!-- Dynamic rows will be inserted here by JS -->
+                            </tbody>
+                        </table>
+                        <div class="pagination" id="products-pagination">
+                            <!-- Pagination buttons will be inserted by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Customers View -->
+                <section id="customers" class="admin-view">
+                    <div class="container">
+                        <h2>Customer Management</h2>
+                        <p class="section-description">View and manage registered customer accounts.</p>
+                        <table class="customers-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Orders</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-table-body">
+                                <!-- Dynamic rows will be inserted here by JS -->
+                            </tbody>
+                        </table>
+                        <div class="pagination" id="customers-pagination">
+                            <!-- Pagination buttons will be inserted by JS -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings View -->
+                <section id="settings" class="admin-view">
+                    <div class="container">
+                        <h2>Settings</h2>
+                        <p class="section-description">Manage store configurations, policies, and account settings.</p>
+                        <form class="settings-form">
+                            <div class="form-group">
+                                <label for="store-name">Store Name</label>
+                                <input type="text" id="store-name" value="Coquette Crafts">
+                            </div>
+                            <div class="form-group">
+                                <label for="email-contact">Contact Email</label>
+                                <input type="email" id="email-contact" value="admin@coquettecrafts.in">
+                            </div>
+                            <div class="form-group">
+                                <label for="shipping-policy">Shipping Policy</label>
+                                <textarea id="shipping-policy" rows="5">Dispatched from India within 3-5 business days. International shipping available.</textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Save Settings</button>
+                        </form>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals for Add/Edit Product and Order Details -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2 id="modal-title">Add New Product</h2>
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+                <div class="form-group">
+                    <label for="product-name">Product Name</label>
+                    <input type="text" id="product-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-category">Category</label>
+                    <select id="product-category" required>
+                        <option value="">Select Category</option>
+                        <option value="Candles">Candles</option>
+                        <option value="Keychains">Keychains</option>
+                        <option value="Accessories">Accessories</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="product-price">Price (₹)</label>
+                    <input type="number" id="product-price" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-stock">Stock</label>
+                    <input type="number" id="product-stock" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-image-url">Image URL</label>
+                    <input type="text" id="product-image-url" placeholder="e.g., images/candles/new-candle.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label for="product-description">Description</label>
+                    <textarea id="product-description" rows="5"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="order-details-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Order Details <span id="order-detail-id"></span></h2>
+            <div id="order-detail-content">
+                <!-- Order details will be dynamically loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

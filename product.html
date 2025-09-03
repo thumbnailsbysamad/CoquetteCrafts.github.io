@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coquette Crafts - Rose in Jar Candle</title>
+    <link rel="icon" href="images/favicon.png" type="image/png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/product.css"> <!-- New CSS for product page -->
+</head>
+<body>
+
+    <!-- Re-use the Header from index.html -->
+    <header class="main-header">
+        <div class="top-meta-bar">
+            <div class="container">
+                <div class="meta-links">
+                    <a href="auth.html"><i class="fas fa-user"></i> Login</a>
+                    <a href="wishlist.html"><i class="fas fa-heart"></i> Wishlist <span class="wishlist-count">(0)</span></a>
+                    <a href="cart.html"><i class="fas fa-shopping-cart"></i> Cart <span class="cart-count">(0)</span></a>
+                </div>
+                <div class="meta-actions">
+                    <button class="search-toggle" aria-label="Toggle Search"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="container">
+                <div class="logo">
+                    <a href="index.html">Coquette Crafts</a>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li class="has-dropdown">
+                        <a href="shop.html">Shop <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="shop.html?category=candles">Candles</a></li>
+                            <li><a href="shop.html?category=keychains">Keychains</a></li>
+                            <li><a href="shop.html?category=accessories">Accessories</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="policies.html">Policies</a></li>
+                    <li><a href="reviews.html">Reviews</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <div class="nav-actions-mobile">
+                    <button class="menu-toggle" aria-label="Toggle Mobile Menu"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </nav>
+        <div class="search-overlay">
+            <div class="container">
+                <input type="text" placeholder="Search for products..." aria-label="Search Input">
+                <button aria-label="Perform Search"><i class="fas fa-search"></i></button>
+                <button class="close-search" aria-label="Close Search">&times;</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Breadcrumb Section -->
+        <section class="breadcrumb-section">
+            <div class="container">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item"><a href="shop.html">Shop</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Rose in Jar Candle</li>
+                    </ol>
+                </nav>
+            </div>
+        </section>
+
+        <!-- Product Details Section -->
+        <section class="product-details-section">
+            <div class="container">
+                <div class="product-grid-main">
+                    <!-- Product Image Gallery -->
+                    <div class="product-image-gallery">
+                        <div class="main-image">
+                            <img id="main-product-image" src="images/candles/rose-in-jar-candle-main.jpg" alt="Rose in Jar Candle">
+                        </div>
+                        <div class="thumbnails">
+                            <img src="images/candles/rose-in-jar-candle-thumb1.jpg" alt="Thumbnail 1" class="thumbnail active">
+                            <img src="images/candles/rose-in-jar-candle-thumb2.jpg" alt="Thumbnail 2" class="thumbnail">
+                            <img src="images/candles/rose-in-jar-candle-thumb3.jpg" alt="Thumbnail 3" class="thumbnail">
+                            <!-- Add more thumbnails if available -->
+                        </div>
+                    </div>
+
+                    <!-- Product Information -->
+                    <div class="product-info-block">
+                        <h1 class="product-title">Rose in Jar Candle</h1>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                            <span>(4.0 / 5)</span>
+                        </div>
+                        <p class="product-price">
+                            <span class="current-price">₹599</span>
+                            <!-- <span class="old-price">₹699</span> -->
+                        </p>
+                        <p class="product-short-description">
+                            A delicate rose-shaped candle in a charming glass jar, perfect for adding a touch of romance and soft fragrance to any space. Hand-poured with premium soy wax.
+                        </p>
+
+                        <div class="product-options">
+                            <div class="quantity-selector">
+                                <label for="quantity">Quantity:</label>
+                                <div class="quantity-input">
+                                    <button class="quantity-minus">-</button>
+                                    <input type="number" id="quantity" value="1" min="1" aria-label="Product Quantity">
+                                    <button class="quantity-plus">+</button>
+                                </div>
+                            </div>
+                        </div>
+
+                                                <div class="product-actions-main">
+                            <button class="btn btn-primary add-to-cart" data-product-id="rose-jar-candle">Add to Cart</button>
+                            <!-- Updated Wishlist Button -->
+                            <button class="btn btn-wishlist-secondary" data-product-id="rose-jar-candle" aria-label="Add to Wishlist">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                        </div>
+
+                        <div class="product-meta-details">
+                            <p><strong>Category:</strong> <a href="shop.html?category=candles">Candles</a></p>
+                            <p><strong>Tags:</strong> Scented, Handmade, Rose, Jar, Home Decor</p>
+                            <p class="availability"><strong>Availability:</strong> <span class="in-stock">In Stock</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product Description & Reviews Tabs -->
+                <div class="product-tabs-section">
+                    <div class="tabs-header">
+                        <button class="tab-button active" data-tab="description">Description</button>
+                        <button class="tab-button" data-tab="additional-info">Additional Info</button>
+                        <button class="tab-button" data-tab="reviews">Reviews</button>
+                        <!-- <button class="tab-button" data-tab="video">Video</button> -->
+                    </div>
+                    <div class="tabs-content">
+                        <div id="description" class="tab-pane active">
+                            <h3>Product Story & Craftsmanship</h3>
+                            <p>Our Rose in Jar Candle is a true labor of love, designed to evoke the timeless beauty of a blooming rose. Each candle is meticulously hand-poured using eco-friendly soy wax, ensuring a clean and long-lasting burn. The delicate rose shape, nestled within a reusable glass jar, makes it a perfect decorative piece even when unlit.</p>
+                            <ul>
+                                <li><strong>Fragrance:</strong> Soft, romantic rose with subtle green notes.</li>
+                                <li><strong>Burn Time:</strong> Approximately 30-35 hours.</li>
+                                <li><strong>Materials:</strong> 100% natural soy wax, cotton wick, reusable glass jar.</li>
+                                <li><strong>Dimensions:</strong> Jar height: 10 cm, Diameter: 7 cm.</li>
+                                <li><strong>Perfect for:</strong> Gifting, romantic evenings, bathroom ambiance, or a thoughtful thank-you.</li>
+                            </ul>
+                        </div>
+                        <div id="additional-info" class="tab-pane">
+                            <h3>Details & Care Instructions</h3>
+                            <p><strong>Weight:</strong> Approx. 200g net wax weight.</p>
+                            <p><strong>Dimensions:</strong> 7cm (Diameter) x 10cm (Height).</p>
+                            <p><strong>Care Instructions:</strong></p>
+                            <ul>
+                                <li>Always trim wick to 1/4 inch before lighting.</li>
+                                <li>Allow wax to melt to the edge of the jar on first burn to prevent tunneling.</li>
+                                <li>Do not burn for more than 4 hours at a time.</li>
+                                <li>Keep out of reach of children and pets.</li>
+                                <li>Place on a heat-resistant surface.</li>
+                            </ul>
+                            <p><strong>Shipping:</strong> Dispatched from India within 3-5 business days.</p>
+                        </div>
+                        <div id="reviews" class="tab-pane">
+                            <h3>Customer Reviews (2)</h3>
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <span class="reviewer-name">Anika Sharma</span>
+                                    <span class="review-date"> - May 10, 2025</span>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="review-comment">"Absolutely beautiful candle! The rose scent is lovely and not overpowering, and it looks so cute on my bedside table. Arrived quickly and well-packaged."</p>
+                            </div>
+                            <div class="review-item">
+                                <div class="review-header">
+                                    <span class="reviewer-name">Priya Singh</span>
+                                    <span class="review-date"> - April 28, 2025</span>
+                                    <div class="review-stars">
+                                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i>
+                                    </div>
+                                </div>
+                                <p class="review-comment">"Nice candle, the rose shape is very pretty. Scent is a bit subtle for my taste, but still a good quality product."</p>
+                            </div>
+                            <div class="add-review">
+                                <h4>Write a Review</h4>
+                                <form>
+                                    <div class="form-group">
+                                        <label for="review-rating">Your Rating</label>
+                                        <div class="star-rating-input">
+                                            <i class="far fa-star" data-value="1"></i>
+                                            <i class="far fa-star" data-value="2"></i>
+                                            <i class="far fa-star" data-value="3"></i>
+                                            <i class="far fa-star" data-value="4"></i>
+                                            <i class="far fa-star" data-value="5"></i>
+                                            <input type="hidden" id="review-rating" name="rating" value="0">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="review-comment">Your Review</label>
+                                        <textarea id="review-comment" rows="5" placeholder="Write your review here..."></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                                </form>
+                            </div>
+                        </div>
+                        <!-- <div id="video" class="tab-pane">
+                            <h3>Product Video</h3>
+                            <div class="video-container">
+                                <iframe width="560" height="315" src="https://www.youtube.com/embed/your-video-id" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            </div>
+                        </div> -->
+                    </div>
+                </div>
+
+                <!-- Related Products Section -->
+                <section class="product-grid-section related-products">
+                    <h2 class="section-title">You Might Also Like</h2>
+                    <div class="product-grid">
+                        <!-- Placeholder Related Product 1: Heart Candle -->
+                        <div class="product-card">
+                            <a href="product.html?id=heart-candle" class="product-link">
+                                <img src="images/candles/heart-candle-white-main.jpg" alt="Heart Candle">
+                                <div class="product-info">
+                                    <h3>Heart Candle (White)</h3>
+                                    <p class="product-price">₹349</p>
+                                </div>
+                            </a>
+                            <div class="product-actions">
+                                <button class="btn btn-icon add-to-cart" data-product-id="heart-candle" aria-label="Add Heart Candle to Cart"><i class="fas fa-shopping-bag"></i></button>
+                                <button class="btn btn-icon wishlist" data-product-id="heart-candle" aria-label="Add Heart Candle to Wishlist"><i class="fas fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <!-- Placeholder Related Product 2: Peony Candle -->
+                        <div class="product-card">
+                            <a href="product.html?id=peony-candle" class="product-link">
+                                <img src="images/candles/peony-candle-cream-main.jpg" alt="Peony Candle">
+                                <div class="product-info">
+                                    <h3>Peony Candle</h3>
+                                    <p class="product-price">₹499</p>
+                                </div>
+                            </a>
+                            <div class="product-actions">
+                                <button class="btn btn-icon add-to-cart" data-product-id="peony-candle" aria-label="Add Peony Candle to Cart"><i class="fas fa-shopping-bag"></i></button>
+                                <button class="btn btn-icon wishlist" data-product-id="peony-candle" aria-label="Add Peony Candle to Wishlist"><i class="fas fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <!-- Placeholder Related Product 3: Teddy Bear Candle -->
+                        <div class="product-card">
+                            <a href="product.html?id=teddy-candle" class="product-link">
+                                <img src="images/candles/teddy-bear-candle-pink-main.jpg" alt="Teddy Bear Candle">
+                                <div class="product-info">
+                                    <h3>Teddy Bear Candle</h3>
+                                    <p class="product-price">₹429</p>
+                                </div>
+                            </a>
+                            <div class="product-actions">
+                                <button class="btn btn-icon add-to-cart" data-product-id="teddy-candle" aria-label="Add Teddy Bear Candle to Cart"><i class="fas fa-shopping-bag"></i></button>
+                                <button class="btn btn-icon wishlist" data-product-id="teddy-candle" aria-label="Add Teddy Bear Candle to Wishlist"><i class="fas fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <!-- Placeholder Related Product 4: Delicate Bow Keychain -->
+                        <div class="product-card">
+                            <a href="product.html?id=keychain-bow" class="product-link">
+                                <img src="images/keychain-bow.jpg" alt="Delicate Bow Keychain">
+                                <div class="product-info">
+                                    <h3>Delicate Bow Keychain</h3>
+                                    <p class="product-price">₹249</p>
+                                </div>
+                            </a>
+                            <div class="product-actions">
+                                <button class="btn btn-icon add-to-cart" data-product-id="keychain-bow" aria-label="Add Delicate Bow Keychain to Cart"><i class="fas fa-shopping-bag"></i></button>
+                                <button class="btn btn-icon wishlist" data-product-id="keychain-bow" aria-label="Add Delicate Bow Keychain to Wishlist"><i class="fas fa-heart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Re-use the Footer from index.html -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col about-brand">
+                    <h3>Coquette Crafts</h3>
+                    <p>Handmade with love, bringing whimsical charm to your everyday.</p>
+                    <div class="social-links">
+                        <a href="https://instagram.com/coquettecrafts.in" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col quick-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="shop.html">Shop All</a></li>
+                        <li><a href="about.html">Our Story</a></li>
+                        <li><a href="policies.html">Policies</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col support">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="returns.html">Returns & Exchanges</a></li>
+                        <li><a href="shipping.html">Shipping Info</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Coquette Crafts. All rights reserved.</p>
+                <p>Designed with Love</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/product.js"></script> <!-- New JS for product page -->
+</body>
+</html>

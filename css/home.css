@@ -1,0 +1,117 @@
+/* --- Hero Section Specific Styles --- */
+.hero-section {
+    background: linear-gradient(135deg, var(--color-primary-pink) 0%, var(--color-secondary-pink) 100%); /* Soft gradient */
+    padding: var(--spacing-xl) 0;
+    overflow: hidden; /* To contain potential rotated image */
+    text-align: center; /* Default for mobile */
+}
+
+.hero-section .pre-headline {
+    color: var(--color-purple-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9em;
+    margin-bottom: var(--spacing-sm);
+}
+.hero-section h1 {
+    font-family: var(--font-script);
+    color: var(--color-accent-rose);
+    font-size: clamp(2.8rem, 7vw, 4.5rem);
+    margin-bottom: var(--spacing-md);
+}
+.hero-section .sub-headline {
+    font-size: 1.1em;
+    color: var(--color-text-light);
+    max-width: 600px;
+    margin: 0 auto var(--spacing-lg) auto;
+}
+.hero-section .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+    margin-bottom: var(--spacing-xl);
+}
+
+.hero-section .hero-image {
+    position: relative;
+    padding: var(--spacing-md); /* Give some breathing room */
+}
+.hero-section .hero-image img {
+    max-width: 80%; /* Don't let it take full width on mobile */
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: var(--border-radius-lg);
+    box-shadow: transparent; /* More prominent shadow */
+    transform: rotate(-3deg); /* Playful tilt like the reference */
+    transition: transform 0.5s ease;
+}
+.hero-section .hero-image img:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.floating-banner {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    background-color: var(--color-purple-light); /* Soft purple */
+    color: white;
+    border-radius: var(--border-radius-full);
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9em;
+    text-align: center;
+    padding: var(--spacing-xs);
+    box-shadow: var(--shadow-md);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* --- CTA Banner Specific Styles --- */
+.cta-banner h3 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: var(--spacing-sm);
+}
+.cta-banner p {
+    font-size: 1.1em;
+    max-width: 600px;
+    margin: 0 auto var(--spacing-md) auto;
+}
+.cta-banner strong {
+    color: var(--color-purple-dark); /* Highlight important details */
+}
+
+/* Override dropdown for mobile */
+@media (max-width: 767px) {
+    .main-nav .nav-links .dropdown-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        margin-top: 0;
+        transform: none;
+        background-color: var(--color-primary-pink); /* Lighter background for dropdown in mobile */
+    }
+    .main-nav .nav-links .dropdown-menu a {
+        padding-left: var(--spacing-xl); /* Indent dropdown items */
+    }
+    .main-nav .has-dropdown:hover .dropdown-menu {
+        display: none; /* Disable desktop hover effect on mobile */
+    }
+    .main-nav .has-dropdown .dropdown-menu.active {
+        display: block; /* Control with JS click */
+    }
+}
